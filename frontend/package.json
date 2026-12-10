@@ -11,6 +11,7 @@
     "format": "prettier --write src vite.config.js playwright.config.js e2e",
     "test:e2e": "playwright test",
     "dev:demo": "vite --host 127.0.0.1 --mode demo",
+    "dev:aws-local": "vite --host 127.0.0.1 --mode aws-local",
     "dev:aws": "vite --host 127.0.0.1 --mode aws",
     "test:e2e:demo": "playwright test --config playwright.demo.config.js"
   },

@@ -1,10 +1,10 @@
 // Local mode remains Phase 1. Demo exercises the AWS adapters without an AWS account.
 export const BACKEND_MODE =
   import.meta.env.VITE_BACKEND_MODE ||
-  (["demo", "aws"].includes(import.meta.env.MODE)
+  (["demo", "aws", "aws-local"].includes(import.meta.env.MODE)
     ? import.meta.env.MODE
     : "local");
-export const IS_CLOUD = ["demo", "aws"].includes(BACKEND_MODE);
+export const IS_CLOUD = ["demo", "aws", "aws-local"].includes(BACKEND_MODE);
 export const IS_AWS = BACKEND_MODE === "aws";
 const API = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 let credentials = null;
@@ -95,8 +95,9 @@ export const askAssistant = (id, question) =>
   apiRequest(`/api/runs/${id}/chat`, jsonOptions({ question }));
 export async function getCloudReport(id) {
   const { url } = await apiRequest(`/api/runs/${id}/report`);
-  // S3 URLs receive no Cognito authorization header or application credentials.
-  return fetch(url).then(responseJson);
+  // Presigned S3 URLs need no app auth; Phase 3 local URLs use the configured API origin.
+  const reportUrl = url.startsWith("/") ? `${API}${url}` : url;
+  return fetch(reportUrl).then(responseJson);
 }
 export async function waitForRun(
   id,
@@ -165,7 +166,10 @@ export async function startCloudRun(
       );
       form.append("file", file);
       onProgress("Uploading the activity file…");
-      const response = await fetch(result.upload.url, {
+      const uploadUrl = result.upload.url.startsWith("/")
+        ? `${API}${result.upload.url}`
+        : result.upload.url;
+      const response = await fetch(uploadUrl, {
         method: "POST",
         body: form,
       });

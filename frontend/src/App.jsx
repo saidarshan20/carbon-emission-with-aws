@@ -449,6 +449,8 @@ export default function App() {
         err instanceof TypeError
           ? BACKEND_MODE === "demo"
             ? "Cannot reach local practice mode. Start python scripts/run_cloud_demo.py and try again."
+            : BACKEND_MODE === "aws-local"
+              ? "Cannot reach the Phase 3 AWS connection. Start python scripts/run_aws_local.py and try again."
             : IS_AWS
               ? "Cannot reach the configured AWS API. Check your connection and sign-in."
               : "Cannot reach the API. Start the Python backend on port 8000 and try again."
@@ -521,11 +523,13 @@ export default function App() {
         <div className="sidebar-footer">
           <span className="connection-dot" />
           <div>
-            {IS_AWS ? "AWS workspace" : "Local workspace"}
+            {IS_CLOUD ? "AWS workspace" : "Local workspace"}
             <small>
               {BACKEND_MODE === "demo"
                 ? "Phase 2 · Local AWS practice"
-                : IS_AWS
+                : BACKEND_MODE === "aws-local"
+                  ? "Phase 3 - Local servers + real AWS"
+                  : IS_AWS
                   ? "Phase 2 · AWS connected"
                   : "Phase 1 · No cloud connection"}
             </small>
@@ -543,7 +547,9 @@ export default function App() {
             <span className="connection-dot" />{" "}
             {BACKEND_MODE === "demo"
               ? "AWS practice · local"
-              : IS_AWS
+              : BACKEND_MODE === "aws-local"
+                ? "Real AWS - local servers"
+                : IS_AWS
                 ? "AWS connected"
                 : "Local mode"}
             {IS_AWS && (
@@ -586,6 +592,12 @@ export default function App() {
               </button>
             )}
           </div>
+          {BACKEND_MODE === "aws-local" && (
+            <div className="practice-banner">
+              <strong>Phase 3: local servers connected to real AWS.</strong>{" "}
+              Uploaded files and results persist in your AWS account. This local sign-in is for one user only.
+            </div>
+          )}
           {BACKEND_MODE === "demo" && (
             <div className="practice-banner">
               <strong>AWS practice mode — running on your computer.</strong>{" "}

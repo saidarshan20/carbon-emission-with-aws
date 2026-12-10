@@ -10,6 +10,8 @@ export function RunHistory({ runs, busy, error, onOpen, onRefresh }) {
           <p>
             {BACKEND_MODE === "demo"
               ? "Practice runs stay available until the local practice server stops."
+              : BACKEND_MODE === "aws-local"
+                ? "Runs are saved in AWS and remain available after the local servers stop."
               : "Reopen a previous upload without recalculating it."}
           </p>
         </div>
