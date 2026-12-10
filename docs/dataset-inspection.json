@@ -1,0 +1,388 @@
+{
+  "operational": {
+    "records": 768,
+    "columns": [
+      "record_id",
+      "organization_id",
+      "organization_name",
+      "facility_id",
+      "facility_name",
+      "facility_type",
+      "state",
+      "country",
+      "installed_capacity_mw",
+      "reporting_month",
+      "financial_year",
+      "scope",
+      "scope3_category",
+      "activity_code",
+      "activity_description",
+      "activity_quantity",
+      "activity_unit",
+      "emission_factor_key",
+      "data_origin",
+      "qa_status"
+    ],
+    "missing_by_column": {
+      "record_id": 0,
+      "organization_id": 0,
+      "organization_name": 0,
+      "facility_id": 0,
+      "facility_name": 0,
+      "facility_type": 0,
+      "state": 0,
+      "country": 0,
+      "installed_capacity_mw": 0,
+      "reporting_month": 0,
+      "financial_year": 0,
+      "scope": 0,
+      "scope3_category": 384,
+      "activity_code": 0,
+      "activity_description": 0,
+      "activity_quantity": 0,
+      "activity_unit": 0,
+      "emission_factor_key": 0,
+      "data_origin": 0,
+      "qa_status": 0
+    },
+    "facilities": [
+      {
+        "facility_id": "IN-SOL-RAJ-001",
+        "facility_name": "Solar Rajasthan",
+        "installed_capacity_mw": "50"
+      },
+      {
+        "facility_id": "IN-WND-GUJ-002",
+        "facility_name": "Wind Gujarat",
+        "installed_capacity_mw": "80"
+      },
+      {
+        "facility_id": "IN-SOL-KAR-003",
+        "facility_name": "Solar Karnataka",
+        "installed_capacity_mw": "35"
+      },
+      {
+        "facility_id": "IN-WND-TN-004",
+        "facility_name": "Wind Tamil Nadu",
+        "installed_capacity_mw": "60"
+      }
+    ],
+    "reporting_months": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03"
+    ],
+    "scope_counts": {
+      "Scope 1": 288,
+      "Scope 2": 96,
+      "Scope 3": 384
+    },
+    "units": [
+      "kWh",
+      "kg",
+      "litre",
+      "passenger_km",
+      "tonne_km",
+      "vehicle_km"
+    ],
+    "duplicate_record_ids": 0,
+    "duplicate_monthly_aggregates": 0,
+    "unmapped_factor_keys": [],
+    "synthetic_records": 768
+  },
+  "factors": {
+    "records": 9,
+    "missing_values": 7,
+    "status_counts": {
+      "REFERENCE_REVIEW_REQUIRED": 2,
+      "MISSING_APPROVED_FACTOR": 7
+    },
+    "workbook_comparison": [
+      {
+        "cell": "M14",
+        "workbook_value_tCO2_per_MWh": 0.7288615409681269,
+        "lookup_value_kgCO2_per_kWh": "0.728861541",
+        "matches_to_9_decimal_places": true
+      },
+      {
+        "cell": "N14",
+        "workbook_value_tCO2_per_MWh": 0.7121402774099946,
+        "lookup_value_kgCO2_per_kWh": "0.712140277",
+        "matches_to_9_decimal_places": true
+      }
+    ]
+  },
+  "cea": {
+    "sheets": [
+      {
+        "name": "Data",
+        "rows": 4475,
+        "columns": 56
+      },
+      {
+        "name": "Results",
+        "rows": 68,
+        "columns": 29
+      },
+      {
+        "name": "Transfer (1G)",
+        "rows": 264,
+        "columns": 10
+      },
+      {
+        "name": "Units + Abbrev",
+        "rows": 94,
+        "columns": 11
+      },
+      {
+        "name": "Assumptions",
+        "rows": 135,
+        "columns": 15
+      }
+    ],
+    "selected_metric": "Weighted Average Grid Emission Rate (Incl. RES,Captive)",
+    "original_unit": "tCO2/MWh",
+    "boundary": "excluding imports; includes renewables and captive generation",
+    "financial_year_headers": {
+      "M12": "2023-24",
+      "N12": "2024-25"
+    }
+  },
+  "australian_benchmark": {
+    "records": 809,
+    "encoding": "cp1252",
+    "columns": [
+      "Reporting entity",
+      "Facility name",
+      "Type",
+      "State",
+      "Electricity production (GJ)",
+      "Electricity production (MWh)",
+      "Total scope 1 emissions \n(t CO2-e)",
+      "Total scope 2 emissions \n(t CO2-e)",
+      "Total emissions \n(t CO2-e)",
+      "Emission intensity \n(t CO2-e/ MWh)",
+      "Grid connected",
+      "Grid",
+      "Primary fuel",
+      "Important notes"
+    ],
+    "row_types": {
+      "F": 670,
+      "C": 139
+    },
+    "facility_primary_fuels": {
+      "Solar": 133,
+      "Wind": 110,
+      "Hydro": 59,
+      "Gas": 83,
+      "Black Coal": 16,
+      "Battery": 27,
+      "Brown Coal": 3,
+      "Coal Seam Methane": 7,
+      "Bagasse": 3,
+      "Waste Coal Mine Gas": 12,
+      "Diesel": 161,
+      "Landfill Gas": 53,
+      "Ethane": 1,
+      "Kerosene": 1,
+      "Biofuel": 1
+    },
+    "missing_or_dash_by_column": {
+      "Reporting entity": 0,
+      "Facility name": 0,
+      "Type": 0,
+      "State": 139,
+      "Electricity production (GJ)": 0,
+      "Electricity production (MWh)": 0,
+      "Total scope 1 emissions \n(t CO2-e)": 0,
+      "Total scope 2 emissions \n(t CO2-e)": 0,
+      "Total emissions \n(t CO2-e)": 0,
+      "Emission intensity \n(t CO2-e/ MWh)": 139,
+      "Grid connected": 139,
+      "Grid": 139,
+      "Primary fuel": 139,
+      "Important notes": 807
+    },
+    "facility_numeric_checks": {
+      "Electricity production (GJ)": {
+        "non_numeric_facility_values": 0
+      },
+      "Electricity production (MWh)": {
+        "non_numeric_facility_values": 0
+      },
+      "Total scope 1 emissions \n(t CO2-e)": {
+        "non_numeric_facility_values": 0
+      },
+      "Total scope 2 emissions \n(t CO2-e)": {
+        "non_numeric_facility_values": 0
+      },
+      "Total emissions \n(t CO2-e)": {
+        "non_numeric_facility_values": 0
+      }
+    },
+    "solar_wind_facility_count": 243,
+    "notes": [
+      "Please note that where more than one person has operational control over a facility at the same time and no nomination of operational control has been made,data for the facility for the entire period must be reported by the controlling corporation of each entity with operational control. This results in the same facility being reported multiple times. C S ENERGY LIMITED and IG POWER HOLDINGS LIMITED, have each included the same data for the Callide C Power Station in their NGER reports.",
+      "Please note that where more than one person has operational control over a facility at the same time and no nomination of operational control has been made,data for the facility for the entire period must be reported by the controlling corporation of each entity with operational control. This results in the same facility being reported multiple times. C S ENERGY LIMITED and IG POWER HOLDINGS LIMITED, have each included the same data for the Callide C Power Station in their NGER reports."
+    ],
+    "use": "Separate benchmarking only. Exclude corporate totals to avoid double counting. No Indian factor joins."
+  },
+  "strict_sample_summary": {
+    "record_count": 768,
+    "calculated_count": 0,
+    "approved_count": 0,
+    "reference_count": 0,
+    "uncalculated_count": 768,
+    "invalid_count": 0,
+    "status_counts": {
+      "factor_missing": 672,
+      "factor_review_required": 96
+    },
+    "totals": {
+      "approved_co2_kg": null,
+      "approved_co2e_kg": null,
+      "reference_co2_kg": null,
+      "reference_co2e_kg": null
+    },
+    "record_coverage_percent": 0.0,
+    "uploaded_records_all_approved": false,
+    "inventory_complete": false
+  },
+  "reference_sample_summary": {
+    "record_count": 768,
+    "calculated_count": 96,
+    "approved_count": 0,
+    "reference_count": 96,
+    "uncalculated_count": 672,
+    "invalid_count": 0,
+    "status_counts": {
+      "factor_missing": 672,
+      "calculated_reference": 96
+    },
+    "totals": {
+      "approved_co2_kg": null,
+      "approved_co2e_kg": null,
+      "reference_co2_kg": "1192070.7338662571",
+      "reference_co2e_kg": null
+    },
+    "record_coverage_percent": 12.5,
+    "uploaded_records_all_approved": false,
+    "inventory_complete": false
+  },
+  "reference_facility_summaries": [
+    {
+      "key": "IN-SOL-KAR-003",
+      "label": "Solar Karnataka",
+      "record_count": 192,
+      "calculated_count": 24,
+      "approved_count": 0,
+      "reference_count": 24,
+      "uncalculated_count": 168,
+      "invalid_count": 0,
+      "status_counts": {
+        "factor_missing": 168,
+        "calculated_reference": 24
+      },
+      "totals": {
+        "approved_co2_kg": null,
+        "approved_co2e_kg": null,
+        "reference_co2_kg": "183801.6185650322",
+        "reference_co2e_kg": null
+      },
+      "record_coverage_percent": 12.5,
+      "uploaded_records_all_approved": false,
+      "inventory_complete": false
+    },
+    {
+      "key": "IN-SOL-RAJ-001",
+      "label": "Solar Rajasthan",
+      "record_count": 192,
+      "calculated_count": 24,
+      "approved_count": 0,
+      "reference_count": 24,
+      "uncalculated_count": 168,
+      "invalid_count": 0,
+      "status_counts": {
+        "factor_missing": 168,
+        "calculated_reference": 24
+      },
+      "totals": {
+        "approved_co2_kg": null,
+        "approved_co2e_kg": null,
+        "reference_co2_kg": "234592.2366541544",
+        "reference_co2e_kg": null
+      },
+      "record_coverage_percent": 12.5,
+      "uploaded_records_all_approved": false,
+      "inventory_complete": false
+    },
+    {
+      "key": "IN-WND-GUJ-002",
+      "label": "Wind Gujarat",
+      "record_count": 192,
+      "calculated_count": 24,
+      "approved_count": 0,
+      "reference_count": 24,
+      "uncalculated_count": 168,
+      "invalid_count": 0,
+      "status_counts": {
+        "factor_missing": 168,
+        "calculated_reference": 24
+      },
+      "totals": {
+        "approved_co2_kg": null,
+        "approved_co2e_kg": null,
+        "reference_co2_kg": "412963.1961215703",
+        "reference_co2e_kg": null
+      },
+      "record_coverage_percent": 12.5,
+      "uploaded_records_all_approved": false,
+      "inventory_complete": false
+    },
+    {
+      "key": "IN-WND-TN-004",
+      "label": "Wind Tamil Nadu",
+      "record_count": 192,
+      "calculated_count": 24,
+      "approved_count": 0,
+      "reference_count": 24,
+      "uncalculated_count": 168,
+      "invalid_count": 0,
+      "status_counts": {
+        "factor_missing": 168,
+        "calculated_reference": 24
+      },
+      "totals": {
+        "approved_co2_kg": null,
+        "approved_co2e_kg": null,
+        "reference_co2_kg": "360713.6825255002",
+        "reference_co2e_kg": null
+      },
+      "record_coverage_percent": 12.5,
+      "uploaded_records_all_approved": false,
+      "inventory_complete": false
+    }
+  ]
+}

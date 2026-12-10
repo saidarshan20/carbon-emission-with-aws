@@ -1,0 +1,153 @@
+CARBON AI
+Business Overview, Problem Statement,Objectives & MVP End Goal
+An AI-powered carbon intelligence platform for solar and wind energy operations
+
+1. Executive Summary
+Carbon AI is an AI-powered carbon intelligence platform designed to help renewable energy companies understand, monitor, analyze and manage the greenhouse gas emissions associated with their operations. Solar and wind facilities generate clean electricity, but their operations can still create emissions through diesel generators, purchased electricity, maintenance vehicles, transportation, equipment and other activities.
+Carbon AI brings operational activity data from different facilities into one platform, calculates emissions using verified emission factors, presents facility-wise insights and uses an Amazon Bedrock-powered Carbon Intelligence Agent to answer questions and suggest potential reduction initiatives based on actual calculated results.
+2. Business Problem Statement
+Renewable energy companies may collect operational information across multiple facilities using spreadsheets, CSV files or separate operational systems. Consolidating these records, calculating emissions, comparing facilities and identifying the main sources of emissions can be time-consuming and error-prone when performed manually.
+As a result, decision-makers may have operational data but lack a timely, centralized and consistent view of what that data means in terms of carbon emissions—and which activities should be prioritized for improvement.
+Common business challenges
+Challenge
+Potential business impact
+Operational data is scattered across facilities
+Difficult to create a consolidated organizational carbon footprint.
+Emissions are calculated manually
+More effort is required and calculation or data-entry errors may occur.
+Facility performance is not easy to compare
+High-emission facilities and activities may remain unnoticed.
+Historical information is difficult to analyze
+Teams may struggle to identify whether emissions are increasing or decreasing.
+Reports show numbers but limited explanation
+Managers may not know which operational changes to investigate.
+Reporting takes time
+Sustainability teams may have less time for analysis and improvement planning.
+
+Problem in one sentence: Companies may know what resources they consume, but they do not always have a centralized and intelligent way to translate that consumption into traceable carbon insights and practical opportunities for improvement.
+3. Project Objectives
+Automate carbon emission calculations: Calculate emissions from validated operational activity data using approved emission factors, rather than relying on repeated manual calculations.
+Centralize carbon monitoring: Bring facility-level activity and emissions information into a consistent view so users can review results across solar and wind sites.
+Identify emission hotspots: Highlight facilities, scopes and activities that contribute the most to the reported footprint.
+Provide AI-powered carbon intelligence: Allow users to ask questions in natural language and receive explanations grounded in stored emissions data retrieved through application tools.
+Support carbon reduction planning: Suggest practical initiatives for investigation and prioritization, while making clear that actual savings must be assessed and verified after implementation.
+4. Illustrative Real-World Scenario
+Consider a fictional renewable energy company, GreenPower Energy, operating three facilities: a solar plant in Rajasthan, a wind farm in Gujarat and a solar plant in Karnataka. Each site records operational activities such as diesel consumption and purchased electricity.
+Facility
+Activity
+Activity data
+Solar Rajasthan
+Diesel
+1,000 litres
+Wind Gujarat
+Diesel
+500 litres
+Solar Karnataka
+Purchased electricity
+5,000 kWh
+
+For an illustration only, assume a diesel emission factor of 2.68 kg CO2e per litre and an electricity emission factor of 0.70 kg CO2e per kWh. These values are placeholders for demonstration and must not be treated as approved factors for actual reporting.
+Emissions (kg CO2e) = Activity Data × Emission Factor
+Facility
+Calculation
+Illustrative emissions
+Solar Rajasthan
+1,000 L × 2.68
+2,680 kg CO2e
+Wind Gujarat
+500 L × 2.68
+1,340 kg CO2e
+Solar Karnataka
+5,000 kWh × 0.70
+3,500 kg CO2e
+Total
+Sum of listed activities
+7,520 kg CO2e
+
+In this simplified example, Solar Karnataka has the highest emissions among the listed facility activities. A user could ask the Carbon Intelligence Agent which facility is highest and receive an answer based on the calculated records. The agent could then recommend investigating electricity consumption patterns and evaluating feasible efficiency measures.
+This example is deliberately limited to the activities shown. A facility total should only be presented as a complete footprint when all relevant in-scope activities and data coverage have been assessed.
+5. How a User Will Interact with Carbon AI
+Example questions that the Carbon Intelligence Agent should support:
+Which facility has the highest carbon emissions for the selected reporting period?
+Compare Scope 1 and Scope 2 emissions across facilities.
+Which activity is the largest contributor to emissions?
+How have emissions changed compared with the previous reporting period?
+What actions could help us reduce emissions, and what assumptions should we validate?
+The agent must retrieve actual records through defined application tools. It must not invent emissions values, emission factors, historical trends or guaranteed reduction percentages. If data is missing or incomplete, it should disclose that limitation.
+6. Expected Business Impact
+Business area
+How Carbon AI can help
+Operational efficiency
+Identify fuel and electricity consumption patterns that may warrant operational review.
+Sustainability management
+Provide a more consistent view of reported emissions across facilities.
+Decision-making
+Help managers prioritize facilities and activities for further investigation.
+Reporting readiness
+Retain calculation details and emission-factor metadata to support traceability.
+Cost awareness
+Highlight resource-use patterns that may also create opportunities to review operating costs.
+
+Important: Carbon AI does not directly reduce emissions. It provides information and decision support. Real reductions depend on operational decisions, implementation, measurement and verification. Cost savings and reporting improvements should be measured rather than assumed.
+7. Carbon Accounting Concepts
+Term
+Beginner-friendly explanation
+Carbon footprint
+Greenhouse gas emissions associated with an organization, facility or activity.
+CO2e
+Carbon dioxide equivalent: a common unit for expressing different greenhouse gases on a comparable basis.
+Scope 1
+Direct emissions from sources owned or controlled by the organization, such as fuel burned in company-controlled generators or vehicles.
+Scope 2
+Indirect emissions associated with purchased electricity, steam, heating or cooling consumed by the organization.
+Scope 3
+Other indirect value-chain emissions, such as selected transportation, purchased goods or supplier-related activities.
+Emission factor
+A coefficient used to convert an activity quantity into an estimated quantity of greenhouse gas emissions.
+
+Avoided emissions from renewable electricity generation must be tracked separately from the Scope 1, Scope 2 and Scope 3 inventory. They should not be deducted from the operational footprint.
+8. MVP Scope – What We Are Building First
+The first release should demonstrate the following capabilities:
+Upload facility operational data through CSV files.
+Store uploaded CSV files and emission-factor datasets in Amazon S3.
+Validate input fields, units, reporting periods and required data.
+Calculate Scope 1, Scope 2 and selected Scope 3 emissions using deterministic Python logic.
+Store facility-wise calculation results and supporting metadata in Amazon DynamoDB.
+Display emissions by facility, scope and reporting period in a Streamlit dashboard.
+Use an Amazon Bedrock-powered Carbon Intelligence Agent with tools to retrieve emissions, compare facilities and generate reduction plans.
+Retain traceability to activity data, emission factors, their units, geography, source and reporting year.
+9. MVP Technology Baseline
+Layer
+Technology
+Purpose
+Frontend
+Python Streamlit
+CSV upload, dashboard, charts and chat interface.
+File storage
+Amazon S3
+Store uploaded operational CSV files and emission-factor datasets.
+Processing
+AWS Lambda + Python/Pandas
+Validate activity data and calculate emissions.
+Results database
+Amazon DynamoDB
+Store facility-level emissions and calculation results.
+AI
+Amazon Bedrock
+Power the Carbon Intelligence Agent.
+Permissions
+AWS IAM
+Control access between the application and AWS services.
+Backend integration
+Python + Boto3
+Connect application logic to AWS services.
+
+10. End-to-End MVP Workflow
+1. CSV upload – A user uploads facility activity data through the Streamlit application.
+2. Amazon S3 – The original file is stored in S3 for controlled processing and traceability.
+3. AWS Lambda – Lambda reads the file, validates the data and runs the deterministic carbon calculation engine.
+4. Carbon calculation – The calculation engine multiplies validated activity data by the applicable emission factor.
+5. Amazon DynamoDB – Calculated results and relevant metadata are stored for retrieval.
+6. Amazon Bedrock Agent – The agent calls application tools to retrieve emissions, compare facilities and prepare recommendations.
+7. Streamlit dashboard – Users view facility comparisons, scope breakdowns, trends, hotspots and interact with the agent.
+Document note: This is a business-level MVP overview. Illustrative emission factors and sample calculations are for explanation only. Actual reporting must use appropriate, documented and region-specific emission factors and a defined organizational boundary.
